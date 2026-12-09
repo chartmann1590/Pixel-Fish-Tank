@@ -24,6 +24,7 @@ class InterstitialAdManager(
     }
     
     fun loadAd() {
+        if (!AdsGate.ready.value) return
         if (interstitialAd != null) {
             return // Ad already loaded
         }

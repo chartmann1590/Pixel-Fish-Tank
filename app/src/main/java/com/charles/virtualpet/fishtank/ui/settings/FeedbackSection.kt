@@ -359,20 +359,9 @@ private fun ReportDialog(
                     maxLines = 8
                 )
 
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Name (optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("Email (optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                Text(
+                    text = "Reports are posted publicly on GitHub. Please don't include your name, email or other personal details.",
+                    style = MaterialTheme.typography.bodySmall
                 )
 
                 Row(
@@ -497,10 +486,7 @@ private suspend fun submitReport(
         } else ""
 
         val contactInfo = buildString {
-            appendLine("## Contact Info")
-            appendLine()
-            appendLine("- Name: ${name.ifBlank { "Not provided" }}")
-            appendLine("- Email: ${email.ifBlank { "Not provided" }}")
+            // Reports are public GitHub issues, so no name or email is included.
         }
 
         val attachmentSection = if (imageUrl != null) {

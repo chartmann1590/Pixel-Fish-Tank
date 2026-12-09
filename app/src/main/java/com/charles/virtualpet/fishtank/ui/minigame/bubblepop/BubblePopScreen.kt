@@ -45,7 +45,6 @@ import com.charles.virtualpet.fishtank.ui.minigame.MiniGameResult
 import com.charles.virtualpet.fishtank.ui.minigame.MiniGameType
 import com.charles.virtualpet.fishtank.ui.minigame.common.Rewards
 import com.charles.virtualpet.fishtank.ui.minigame.common.useGameTimer
-import com.charles.virtualpet.fishtank.ui.components.AdMobBanner
 import com.charles.virtualpet.fishtank.audio.SfxEvent
 import com.charles.virtualpet.fishtank.audio.SfxManager
 import kotlinx.coroutines.delay
@@ -381,9 +380,7 @@ fun BubblePopScreen(
                     }
                 }
             }
-            
-            // AdMob Banner
-            AdMobBanner()
+
         }
     }
 }

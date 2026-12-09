@@ -23,6 +23,7 @@ class RewardedInterstitialAdManager(
     }
     
     fun loadAd() {
+        if (!AdsGate.ready.value) return
         if (rewardedInterstitialAd != null) {
             return // Ad already loaded
         }

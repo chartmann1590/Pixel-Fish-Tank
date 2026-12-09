@@ -1,6 +1,6 @@
 # Privacy Policy for Pixel Fish Tank
 
-**Last Updated**: July 16, 2026
+**Last Updated**: December 9, 2026
 
 ## Introduction
 
@@ -44,13 +44,19 @@ The App uses Firebase services which may collect certain information automatical
 - Device information at time of crash
 - App version information
 
+#### Google AdMob (advertising)
+The free version of the App shows ads from Google AdMob: banner ads on menu screens (never during active mini-game play), a full-screen ad after some finished mini-games (at most once a minute), and optional reward ads you choose to watch on the Rewards screen for coins. To serve and measure ads, AdMob may collect your device's advertising ID, IP address, device and app information and ad interactions, and may use them to personalize ads subject to your device's ad settings. Where the law requires it (for example in the EEA, UK and Switzerland), the App asks for your consent through Google's consent form before any ad loads, and you can change your choice any time under Settings, Ad privacy choices. AdMob's use of data is described at https://policies.google.com/technologies/partner-sites.
+
+#### Problem reports (optional)
+If you send a report from Settings, the title, description, any screenshot you attach and, if you tick the box, basic device diagnostics are posted as a public issue on the Pixel Fish Tank GitHub repository, where anyone can read them. Please don't include personal details in a report.
+
 #### Firebase Cloud Messaging
 - Device tokens for push notifications (if enabled)
 - Notification delivery status
 
 ### Permissions
 The App requests the following permissions:
-- **Internet**: Required for Firebase services (analytics, crash reporting)
+- **Internet**: Required for Firebase services (analytics, crash reporting) and ads
 - **Post Notifications**: Required for optional reminder notifications
 - **Wake Lock**: Required for reliable notification delivery
 
@@ -84,7 +90,7 @@ The Recall API gateway is hosted on Cloudflare Workers and stores a one-way toke
 
 ## Children's Privacy
 
-Pixel Fish Tank is suitable for users aged 8 and above. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.
+Pixel Fish Tank is intended for users aged 13 and older and is not directed at children. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.
 
 ## Your Rights
 
@@ -118,6 +124,9 @@ The App uses the following third-party services:
 - **Google Firebase**: Analytics, Authentication, Crashlytics, Cloud Messaging
   - Privacy Policy: https://policies.google.com/privacy
   - Terms of Service: https://firebase.google.com/terms
+- **Google AdMob**: Advertising
+  - How Google uses data from partner apps: https://policies.google.com/technologies/partner-sites
+- **GitHub**: Public problem reports you choose to send
 - **Cloudflare**: Recall API hosting and token lookup storage
   - Privacy Policy: https://www.cloudflare.com/privacypolicy/
 

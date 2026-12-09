@@ -43,7 +43,6 @@ import com.charles.virtualpet.fishtank.ui.minigame.MiniGameResult
 import com.charles.virtualpet.fishtank.ui.minigame.MiniGameType
 import com.charles.virtualpet.fishtank.ui.minigame.common.Rewards
 import com.charles.virtualpet.fishtank.ui.minigame.common.useGameTimer
-import com.charles.virtualpet.fishtank.ui.components.AdMobBanner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
@@ -416,9 +415,7 @@ fun FishFollowScreen(
                     }
                 }
             }
-            
-            // AdMob Banner
-            AdMobBanner()
+
         }
     }
 }

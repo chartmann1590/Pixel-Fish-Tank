@@ -89,11 +89,17 @@ class MainActivity : ComponentActivity() {
         // manager remains a no-op for local builds without Play Console IDs.
         playGamesManager.initialize()
         
-        // Initialize AdMob
-        MobileAds.initialize(this) {}
-        
-        // Preload interstitial ad
-        interstitialAdManager.loadAd()
+        // Ads start only after Google's consent flow allows them.
+        if (savedInstanceState == null) {
+            com.charles.virtualpet.fishtank.ui.components.AdConsent.gather(this) {
+                MobileAds.initialize(applicationContext) {
+                    com.charles.virtualpet.fishtank.ui.components.AdsGate.markReady()
+                    interstitialAdManager.loadAd()
+                }
+            }
+        } else if (com.charles.virtualpet.fishtank.ui.components.AdsGate.ready.value) {
+            interstitialAdManager.loadAd()
+        }
         
         // Enable edge-to-edge
         enableEdgeToEdge()

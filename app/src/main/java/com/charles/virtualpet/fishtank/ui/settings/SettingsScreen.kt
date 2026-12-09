@@ -1361,6 +1361,19 @@ private fun BackupRestoreSection(
                     color = Color.White
                 )
             }
+            val privacyContext = androidx.compose.ui.platform.LocalContext.current
+            if (com.charles.virtualpet.fishtank.ui.components.AdConsent.isPrivacyOptionsRequired(privacyContext)) {
+                TextButton(
+                    onClick = {
+                        (privacyContext as? android.app.Activity)?.let {
+                            com.charles.virtualpet.fishtank.ui.components.AdConsent.showPrivacyOptions(it)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Ad privacy choices")
+                }
+            }
         }
         
         // AdMob Banner
