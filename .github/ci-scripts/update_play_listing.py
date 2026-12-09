@@ -120,7 +120,7 @@ def main() -> None:
         ).execute()
         print(f"  uploaded {image_type}: {path}")
 
-    service.edits().commit(packageName=package_name, editId=edit_id).execute()
+    service.edits().commit(packageName=package_name, editId=edit_id, changesNotSentForReview=True).execute()
     print(f"Committed edit {edit_id} - Play Store listing is now live with {uploaded} screenshots.")
 
 
