@@ -183,6 +183,8 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("com.google.firebase:firebase-auth-ktx")
+    // Play blocks releases that bundle recaptcha 18.1.2 (pulled in by firebase-auth 22.x)
+    implementation("com.google.android.recaptcha:recaptcha:18.5.1")
 
     // Image Loading
     implementation("io.coil-kt:coil-compose:2.5.0")
