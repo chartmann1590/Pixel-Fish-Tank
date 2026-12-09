@@ -19,6 +19,10 @@ Pixel Fish Tank is designed to be **offline-first**. Game data is always stored 
 
 When you connect Google Play Games, the App also synchronizes a portable copy of this progress to Google Play Games Saved Games so it can be restored on your other devices. Saved-game data does not include purchase-history records.
 
+### In-game store records
+
+When you buy a tank decoration with in-game coins, the App saves a record of that in-game purchase (item, coin price, time) in Google Cloud Firestore, linked to your device's Android ID, so the purchase can be restored after a backup. No real money, payment details, name or email address are included. You can ask us to delete these records through the contact details below.
+
 ### Google Play Games Services
 
 If you use Google Play Games, Google processes your Play Games profile identifier, achievements, leaderboard scores, and cloud-saved game progress. The App uses Play Games Recall to associate your Play Games profile with a pseudonymous Firebase account identifier. This allows the same in-game identity to be recovered after reinstalling the App. Recall tokens are cryptographically generated and do not contain your name, email address, or game progress.
