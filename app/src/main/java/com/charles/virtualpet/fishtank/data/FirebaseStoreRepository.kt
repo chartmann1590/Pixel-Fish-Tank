@@ -142,6 +142,10 @@ class FirebaseStoreRepository(
             _syncState.value = SyncState.Success(timestamp)
             
             Result.success(sortedItems)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // Never log coroutine cancellation — it's a normal signal, not an error.
+            // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
+            throw e
         } catch (e: Exception) {
             FirebaseCrashlytics.getInstance().recordException(e)
             // If sync fails, return cached data
@@ -199,6 +203,10 @@ class FirebaseStoreRepository(
                         type = DecorationType.valueOf(it.type)
                     )
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                // Never log coroutine cancellation — it's a normal signal, not an error.
+                // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
+                throw e
             } catch (e: Exception) {
                 FirebaseCrashlytics.getInstance().recordException(e)
                 e.printStackTrace()
@@ -253,6 +261,10 @@ class FirebaseStoreRepository(
             
             _isLoadingMore.value = false
             Result.success(nextPage)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // Never log coroutine cancellation — it's a normal signal, not an error.
+            // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
+            throw e
         } catch (e: Exception) {
             FirebaseCrashlytics.getInstance().recordException(e)
             _isLoadingMore.value = false
