@@ -60,6 +60,10 @@ class FishStatusWidgetSmallReceiver : AppWidgetProvider() {
                 "Lv.${derivedState.level}  💰${derivedState.coins}"
             )
 
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // Never log coroutine cancellation — it's a normal signal, not an error.
+            // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
+            throw e
         } catch (e: Exception) {
             FirebaseCrashlytics.getInstance().recordException(e)
             views.setTextViewText(R.id.widget_mood_text, "🐠 Tap to open")

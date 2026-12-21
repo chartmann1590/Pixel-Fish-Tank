@@ -74,6 +74,10 @@ class FishStatusWidgetMediumReceiver : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_xp_text, "⭐ XP ${derivedState.xp}")
                 views.setTextViewText(R.id.widget_coins_text, "💰 ${derivedState.coins}")
 
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                // Never log coroutine cancellation — it's a normal signal, not an error.
+                // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
+                throw e
             } catch (e: Exception) {
                 FirebaseCrashlytics.getInstance().recordException(e)
                 views.setTextViewText(R.id.widget_mood_text, "🐠 Fish Status")
