@@ -143,7 +143,8 @@ class FirebaseStoreRepository(
             
             Result.success(sortedItems)
         } catch (e: kotlinx.coroutines.CancellationException) {
-            // Never log coroutine cancellation — it's a normal signal, not an error.
+            // Reset state before propagating cancellation so UI doesn't get stuck
+            _syncState.value = SyncState.Idle
             // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
             throw e
         } catch (e: Exception) {
@@ -262,7 +263,8 @@ class FirebaseStoreRepository(
             _isLoadingMore.value = false
             Result.success(nextPage)
         } catch (e: kotlinx.coroutines.CancellationException) {
-            // Never log coroutine cancellation — it's a normal signal, not an error.
+            // Reset state before propagating cancellation so UI doesn't get stuck
+            _isLoadingMore.value = false
             // Rethrow so the calling scope tears down correctly. (Crashlytics issue #46)
             throw e
         } catch (e: Exception) {
